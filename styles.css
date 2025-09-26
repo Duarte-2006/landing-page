@@ -1,0 +1,98 @@
+/* Paleta de Colores:
+    Primario (Oscuro): #1A1A2E
+    Secundario 1 (Acento): #E94560
+    Secundario 2 (Contraste): #538A94
+    Complementario (Claro): #FFFFFF
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: #1A1A2E; /* Uso de una paleta de colores definida */
+    color: #FFFFFF;
+    line-height: 1.6;
+}
+
+/* ------------------- Encabezado y Navegación ------------------- */
+header {
+    background-color: rgba(26, 26, 46, 0.95);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    /* TRANSICIÓN: Aplicar al menos 2 animaciones o transiciones */
+    transition: background-color 0.3s ease;
+}
+
+/* ------------------- Botones y Formularios ------------------- */
+.cta-button, #cambiarColorBtn, form button[type="submit"] {
+    /* TRANSICIÓN 2: Efecto hover suave en botones */
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover, #cambiarColorBtn:hover, form button[type="submit"]:hover {
+    background-color: #ff6a80;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(233, 69, 96, 0.4);
+}
+
+.hero h1 {
+    /* ANIMACIÓN 1: Efecto de desvanecimiento al cargar */
+    animation: fadeInDown 1s ease-out;
+}
+
+.cafe-img {
+    /* ANIMACIÓN 2: Ligeras pulsaciones */
+    animation: pulse 2s infinite alternate;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ------------------- Animaciones CSS Puras ------------------- */
+@keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 10px rgba(233, 69, 96, 0.5); }
+    100% { transform: scale(1.03); box-shadow: 0 0 20px rgba(233, 69, 96, 0.8); }
+}
+
+/* ------------------- Diseño Responsive (Adaptable a móvil y PC) ------------------- */
+@media (max-width: 768px) {
+    /* Ajustes para tabletas y móviles */
+    header {
+        flex-direction: column;
+        text-align: center;
+        position: static;
+    }
+
+    nav ul {
+        flex-direction: column; /* Apilar menú en móvil */
+        margin-top: 10px;
+    }
+
+    .hero h1 {
+        font-size: 2em;
+    }
+
+    .cards {
+        flex-direction: column; /* Apilar las cards en móvil */
+        align-items: center;
+    }
+
+    .card {
+        max-width: 90%;
+    }
+}
